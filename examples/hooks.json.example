@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/absolute/path/to/python3\" -B \"/absolute/path/to/obsidian_kbcm/tools/sync_codex_conversations.py\" --archive-root \"/absolute/path/to/archive\" --hook",
+            "commandWindows": "py -3 -X utf8 -B \"C:/absolute/path/to/obsidian_kbcm/tools/sync_codex_conversations.py\" --archive-root \"C:/absolute/path/to/archive\" --hook",
+            "timeout": 120,
+            "statusMessage": "Syncing conversation archive..."
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/absolute/path/to/python3\" -B \"/absolute/path/to/obsidian_kbcm/tools/sync_codex_conversations.py\" --archive-root \"/absolute/path/to/archive\" --hook",
+            "commandWindows": "py -3 -X utf8 -B \"C:/absolute/path/to/obsidian_kbcm/tools/sync_codex_conversations.py\" --archive-root \"C:/absolute/path/to/archive\" --hook",
+            "timeout": 120,
+            "statusMessage": "Syncing subagent conversation..."
+          }
+        ]
+      }
+    ]
+  }
+}

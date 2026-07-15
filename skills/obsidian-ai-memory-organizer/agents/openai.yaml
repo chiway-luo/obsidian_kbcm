@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian AI 记忆整理"
+  short_description: "安全审计已配置 Obsidian 中的对话与记忆归档"
+  default_prompt: "使用 $obsidian-ai-memory-organizer 确认归档路径并先做只读审计；输出整理候选，未经明确批准不要修改归档。"
