@@ -275,7 +275,7 @@ class CodexSyncTests(unittest.TestCase):
         )
         self.assertEqual(
             state["threads"][THREAD_ID]["output_path"],
-            str(renamed.relative_to(self.archive)),
+            renamed.relative_to(self.archive).as_posix(),
         )
 
         self.write_session(include_final=True, include_followup=True)

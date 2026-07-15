@@ -11,6 +11,33 @@
 > [!IMPORTANT]
 > 请始终把真实 archive、Codex session、ChatGPT 导出 ZIP、`conversations.json`、附件和同步状态放在本仓库之外。`.gitignore` 只能降低误提交风险，不能代替发布前人工检查；不要用 `git add -f` 绕过它。
 
+## 配置前必读：命令占位符
+
+本文命令中所有形如 `<...>` 的内容都是需要用户替换的**占位符**，不是已经定义的变量，也不是命令的一部分。运行命令前，必须用自己的真实值替换整个占位符，并去掉尖括号。
+
+例如，下面的命令不能原样运行：
+
+```bash
+python3 -B tools/import_codex_archive.py \
+  --archive-root "<EMPTY_STAGING_DIR>"
+```
+
+macOS / Linux 应改成类似：
+
+```bash
+python3 -B tools/import_codex_archive.py \
+  --archive-root "/path/to/empty-staging"
+```
+
+Windows PowerShell 应改成类似：
+
+```powershell
+py -3 -X utf8 -B tools\import_codex_archive.py `
+  --archive-root "C:\path\to\empty-staging"
+```
+
+如果把带引号的 `<EMPTY_STAGING_DIR>` 原样复制到终端，Shell 会把它作为实际目录名传给程序，可能在错误位置创建名为 `<EMPTY_STAGING_DIR>` 的目录。本文中的 `<REPOSITORY_URL>`、`<OFFICIAL_EXPORT_ZIP>`、`<ARCHIVE_ROOT>`、`<CODEX_HOME>`、`<PROJECT_ROOT>`、`<APPROVED_ROOT>` 等均遵循同一规则。
+
 ```mermaid
 flowchart LR
     A["Codex 本地记录"] --> B["首次导入：空 staging"]

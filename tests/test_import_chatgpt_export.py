@@ -178,7 +178,10 @@ class ChatGPTExportImporterTests(unittest.TestCase):
             list((self.archive / "35_ChatGPT云端会话").rglob("*.md")),
             [renamed],
         )
-        self.assertEqual(self.manifest_record()["output_path"], str(renamed.relative_to(self.archive)))
+        self.assertEqual(
+            self.manifest_record()["output_path"],
+            renamed.relative_to(self.archive).as_posix(),
+        )
 
     def test_duplicate_export_id_and_duplicate_managed_note_fail_closed(self) -> None:
         conversation = self.conversation()

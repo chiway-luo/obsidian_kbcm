@@ -415,7 +415,7 @@ class ArchiveTransaction:
             raise RuntimeError("transaction target is outside the writer policy")
         key = relative.as_posix().casefold()
         if key in self._registered:
-            if self._registered[key] != relative:
+            if self._registered[key].as_posix() != relative.as_posix():
                 raise RuntimeError("transaction target has a case-colliding path")
             entry = next(
                 item
